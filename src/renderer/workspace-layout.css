@@ -1,0 +1,18 @@
+/* 全部工作区共用收窄后的导航，窄窗口仍保留图标与文字。 */
+.shell{grid-template-columns:clamp(108px,9.6vw,149px) minmax(0,1fr)}
+.shell>.rail{padding-inline:10px;overflow-y:auto}
+.shell .rail nav button{gap:7px;padding-inline:8px;white-space:nowrap}
+.shell .brand{font-size:23px;gap:8px;padding-inline:4px;white-space:nowrap}
+.shell .brand .mark{width:34px;height:34px;flex:none}
+.shell .brand .mark svg{width:24px;height:24px}
+.shell main>header{min-height:70px}
+/* 历史行分别操作名称、编辑和删除；文本不抢图标空间。 */
+.history .history-item{min-width:0;padding:7px 8px;overflow:hidden}
+.history-item strong,.history-item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history .history-actions{gap:2px;flex:none}
+.history .history-actions button{width:26px;height:28px;padding:3px}
+button.danger{color:#a13730;border-color:#d48e86}
+.document-panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.document-panes>.panel{padding:14px;overflow-wrap:anywhere}
+@media(max-width:1000px){.history .history-actions{flex-direction:column}.document-panes>.panel{padding:10px}}
+@media(max-width:840px){.shell main>header{min-height:60px}.document-panes{gap:8px}}

@@ -1,0 +1,151 @@
+
+/* 写作页独立使用视口高度，滚动留在历史列表和两个编辑区。 */
+.shell main:has(>.writing-workspace){display:flex;flex-direction:column;height:100dvh;padding-block-end:22px}
+.shell main:has(>.writing-workspace)>header{flex:none}
+.workspace.writing-workspace{flex:1;min-height:0;grid-template-columns:228px minmax(0,1fr);gap:12px;align-items:stretch}
+.writing-workspace>.history{position:static;max-height:none;min-height:0;overflow:hidden;grid-template-rows:auto auto minmax(0,1fr);padding:12px;gap:10px}
+.writing-workspace>.history>.row{flex-wrap:nowrap;white-space:nowrap}
+.writing-workspace>.history>input{width:100%;height:36px}
+.writing-workspace .history-list{min-height:0;overflow:auto;scrollbar-width:thin}
+.writing-workspace .history-row{min-width:0;min-height:56px;padding:0 5px;border:1px solid transparent;border-bottom-color:var(--line);gap:1px}
+.writing-workspace .history-row:has([aria-current]){border-radius:8px;background:var(--selection);border-color:var(--line)}
+/* 悬停边框覆盖整行，避免标题按钮单独形成较窄的边框。 */
+.writing-workspace .history-row:hover{border-radius:8px;border-color:#859779}
+.writing-workspace .history-item:hover:not(:disabled){border-color:transparent}
+.writing-workspace .history-item,.shell .writing-workspace .history-item[aria-current]{background:transparent;border-color:transparent;padding:5px 4px}
+.writing-workspace .history-item small{color:var(--muted);margin-top:2px}
+.writing-workspace .history-actions{flex-direction:row}
+.writing-workspace .history-actions button{border-color:transparent;background:transparent}
+.writing-workspace .history-actions button:hover,.writing-workspace .history-actions button:focus-visible{background:var(--card);border-color:var(--line)}
+.writing-workspace>p[role=alert]{grid-column:2;margin:0}
+.writing-editor{display:flex;flex-direction:column;min-width:0;min-height:0;gap:12px;container:writing / inline-size;position:relative}
+.writing-settings{padding:13px 15px;display:grid;gap:12px;flex:none}
+.writing-title{display:flex;align-items:center;gap:8px;min-width:0}
+.writing-title h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.writing-title small{color:#a13730;white-space:nowrap}
+.writing-generation{display:grid;grid-template-columns:minmax(0,300px) minmax(96px,auto) auto auto auto;justify-content:start;align-items:start;gap:10px}
+.writing-generation>div{gap:4px;min-width:0}
+.writing-generation>div>.row{display:block}
+.writing-generation label{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.writing-generation :is(select,input,button){height:38px;min-height:38px;min-width:0}
+.writing-generation select{width:100%;text-overflow:ellipsis}
+.writing-generation input[type=number]{width:78px}
+.writing-generation button{min-width:68px;white-space:nowrap;padding-inline:10px}
+.writing-generation small{overflow-wrap:anywhere;font-size:11px}
+/* 两块卡片使用相同的标题栏和底栏，正文只在各自栏内滚动。 */
+.document-panes.writing-panes{flex:1;min-height:0;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);gap:12px}
+.writing-panes>.writing-card{min-height:0;padding:0;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr)}
+.writing-surface{display:grid;grid-template-rows:56px minmax(0,1fr) 48px;min-height:0;min-width:0}
+.writing-pane-heading,.writing-footer{display:flex;align-items:center;gap:8px;min-width:0;padding-inline:14px}
+.writing-pane-heading{position:relative;z-index:1;justify-content:space-between;border-bottom:1px solid var(--line)}
+.writing-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.writing-pane-heading h3{margin:0;font-size:16px;line-height:1.25}
+.writing-actions button{width:34px;height:34px;padding:6px;flex:none}
+.writing-action{position:relative;display:block}
+/* 悬停 500 ms 才显示；键盘聚焦即时显示，移出立即隐藏。 */
+.writing-tooltip{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + 5px);z-index:1;white-space:nowrap;pointer-events:none;visibility:hidden;padding:4px 8px;border-radius:6px;background:var(--ink);color:var(--card);font-size:12px}
+.writing-action:hover .writing-tooltip{visibility:visible;transition:visibility 0s 500ms}
+.writing-action:has(>button:focus-visible) .writing-tooltip{visibility:visible;transition:none}
+/* 生成要求只占用顶部设置面板，编辑区两栏同步伸缩。 */
+.writing-generation .writing-requirements-toggle{display:flex;align-items:center;gap:6px}
+.writing-requirements-toggle small{color:var(--muted)}
+.writing-requirements-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7}
+.writing-requirements-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.writing-requirements textarea{height:66px;min-height:66px;resize:none}
+.writing-more{position:relative}
+.writing-more summary{list-style:none;width:24px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--ink);border-radius:7px}
+.writing-more summary::-webkit-details-marker{display:none}
+.writing-more summary:hover,.writing-more[open] summary{background:var(--selection)}
+.writing-more>div{position:absolute;inset-inline-end:0;top:calc(100% + 5px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 3px 10px #0002}
+.writing-more>div button{width:auto;height:auto;padding:5px 9px;white-space:nowrap}
+.writing-empty{padding:20px}
+.modal-actions{justify-content:flex-end}
+.field-error{color:#a13730}
+.writing-generation-confirm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.writing-generation-confirm dt{font-weight:600}
+.writing-generation-confirm dd{margin:0;overflow-wrap:anywhere}
+.writing-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.writing-content{min-height:100%;display:grid;position:relative}
+.writing-content[data-placeholder]::before{content:attr(data-placeholder);position:absolute;top:14px;left:16px;pointer-events:none;color:var(--muted);font-size:14px}
+.writing-content .tiptap{min-width:0;min-height:100%;padding:14px 16px;outline:none;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.writing-content .tiptap:focus-visible{box-shadow:inset 2px 0 var(--green)}
+.writing-content .tiptap>*+*{margin-block-start:.6em}
+.writing-content .tiptap :is(ul,ol){padding-inline-start:1.5em}
+.writing-content .tiptap h1{font-size:1.55em}
+.writing-content .tiptap h2{font-size:1.3em}
+.writing-content .tiptap blockquote{border-inline-start:3px solid var(--line);margin-inline:0;padding-inline-start:12px}
+.writing-content .tiptap hr{border:0;border-top:1px solid var(--line)}
+.writing-footer{font-size:12px;color:var(--muted);flex-wrap:wrap;align-content:center;gap:1px 8px}
+.writing-footer .row{align-items:center;gap:5px}
+.writing-footer button{font-size:12px;padding:4px 7px;min-height:27px}
+.writing-message{position:absolute;z-index:1;bottom:60px;inset-inline-end:12px;max-width:calc(100% - 24px);border:1px solid var(--line);background:var(--card);padding:5px 8px 5px 12px;border-radius:8px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 12px #0002}
+.writing-message button{padding:3px 8px}
+.writing-view-tabs{display:none}
+/* 依据编辑区实际宽度切换，隐藏栏不卸载，保留文稿、模式及撤销历史。 */
+@container writing (width < 745px){
+ .writing-view-tabs{display:flex;gap:6px}
+ .document-panes.writing-panes{grid-template-columns:minmax(0,1fr)}
+ .writing-panes[data-view=input]>.writing-result,.writing-panes[data-view=output]>.writing-source{display:none}
+}
+@container writing (width < 540px){
+ .writing-generation{grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-content:stretch;gap:7px}
+ .writing-generation>div:first-child{grid-column:1/-1}
+ .writing-generation input[type=number]{width:76px}
+ .writing-settings{padding:10px;gap:7px}
+}
+@media(max-width:900px){.workspace.writing-workspace{grid-template-columns:220px minmax(0,1fr)}}
+
+/* 起稿要求常驻，操作按实际宽度换行；模型异常仅占一行。 */
+.writing-topic{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.writing-topic textarea{height:66px;min-height:58px;max-height:140px;resize:vertical;font-weight:400}
+.writing-generation{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.writing-model-notice{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.writing-model-notice button{padding:0;border:0;background:transparent;min-height:24px}
+.document-panes.writing-panes.body-only{grid-template-columns:minmax(0,1fr)}
+.writing-panes.body-only>.writing-source{display:grid}
+.writing-panes>.writing-result{grid-template-rows:auto minmax(0,1fr)}
+.writing-result-top{padding:8px 14px;border-bottom:1px solid var(--line)}
+.writing-result-top button{font-size:12px;padding:4px 8px}
+.writing-result .writing-surface{grid-template-rows:48px minmax(0,1fr) minmax(68px,auto)}
+.writing-apply-actions{flex-wrap:wrap;padding-block:8px}
+.writing-apply-actions small{flex-basis:100%}
+.writing-task-status{padding:18px;align-self:start}
+.history-actions{flex:none;z-index:2}.history-actions[open]{z-index:3}
+.history-actions summary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.history-actions>div{top:0;right:26px;z-index:4;display:flex;flex-direction:column}
+@container writing (width < 745px){.writing-panes.body-only[data-view=output]>.writing-source{display:grid}.writing-surface{grid-template-rows:48px minmax(0,1fr) 48px}}
+
+/* 完成结果复用编辑器标题栏，进行中或失败才使用状态标题栏。 */
+.writing-panes>.writing-result{grid-template-rows:minmax(0,1fr)}
+.writing-panes>.writing-result.task-pending{grid-template-rows:auto minmax(0,1fr)}
+.writing-result .writing-surface{grid-template-rows:56px minmax(0,1fr) minmax(68px,auto)}
+.writing-actions>button[aria-label="收起 AI 结果"]{width:auto;padding-inline:8px;font-size:12px}
+
+/* 采纳操作紧邻收起，窄窗口允许标题栏换行；起稿折叠后只保留标题行。 */
+.writing-title .writing-topic-toggle{margin-left:auto;white-space:nowrap;font-size:13px}
+.writing-generation[hidden]{display:none}
+.writing-document-actions{display:flex;gap:8px;flex-wrap:wrap}.writing-document-actions:empty{display:none}
+.writing-pane-heading:has(.writing-apply-actions){flex-wrap:wrap;align-content:center;padding-block:8px}
+.writing-pane-heading:has(.writing-apply-actions) .writing-actions{flex-wrap:wrap;justify-content:flex-end;max-width:100%;flex-shrink:1}
+.writing-actions .writing-apply-actions{display:flex;padding:0;gap:6px;flex-wrap:wrap}
+.writing-actions .writing-apply-actions button{width:auto;white-space:nowrap;font-size:13px;padding-inline:10px}
+.writing-actions .writing-result-open{width:auto;font-size:12px;white-space:nowrap;padding-inline:8px}
+.writing-result .writing-surface{grid-template-rows:minmax(56px,auto) minmax(0,1fr) 16px}
+.writing-model-notice{gap:6px}.writing-generation .writing-model-notice button{height:auto;min-height:24px;padding:0}
+.writing-more>div{z-index:4;display:flex;flex-direction:column}
+
+.writing-title{flex-wrap:wrap}.writing-title .writing-document-actions{margin-left:auto}.writing-title .writing-document-actions:empty{display:none}
+.writing-title .writing-document-actions button{font-size:13px;min-height:32px;padding:4px 8px}
+.writing-title:has(.writing-document-actions:not(:empty)) .writing-topic-toggle{margin-left:0}
+
+/* 过期说明放到结果底栏，不挤开右上角相邻的采纳与收起按钮。 */
+.writing-result .writing-surface{grid-template-rows:minmax(56px,auto) minmax(0,1fr) minmax(16px,auto)}
+.writing-result .writing-footer:has([role=status]){padding-block:8px}
+
+/* 历史文字菜单不继承旧图标按钮的26px宽度，展开时避开触发按钮。 */
+.writing-workspace .history-actions>div{inset-inline-end:0;right:0;top:calc(100% + 4px);width:112px;min-width:112px;padding:4px;gap:2px}
+.writing-workspace .history-actions>div>button{display:block;width:100%;height:auto;min-height:34px;padding:7px 12px;text-align:left;font-size:14px;line-height:1.4;white-space:nowrap;border-radius:5px}
+
+/* 结果菜单使用普通菜单行，避免工具按钮描边污染。 */
+.writing-more>div button{border:0;border-radius:4px;background:transparent;min-height:34px;text-align:start;width:100%;box-shadow:none}
+.writing-more>div button:hover{background:var(--selection)}

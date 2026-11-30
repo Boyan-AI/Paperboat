@@ -1,0 +1,35 @@
+node_modules/
+dist/
+out/
+.DS_Store
+*.sqlite*
+.env*
+.paperboat-probe/
+
+# 本机工作记录、凭据、缓存与用户内容不公开
+.agent/
+.claude/
+.impeccable/
+.codegraph/
+coverage/
+.cache/
+*.log
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.dmg
+*.exe
+*.zip
+*.tar.gz
+userData/
+media/
+!public/media/
+
+# 本地认证配置不得进入公开源码
+.npmrc
+credentials*.json
+secrets.*
+*.sqlite-*

@@ -1,0 +1,13 @@
+export const themes={sky:'天空',sea:'大海',land:'陆地'} as const;
+export type Theme=keyof typeof themes;
+
+/** 展示各主题独立插画，内置矢量景物作为加载失败时的后备。 */
+export function Landscape({theme}:{theme:Theme}){
+ return <svg className="hero-art" viewBox="0 0 960 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{theme==='sky'?<><path fill="#c9e9fa" d="M0 0h960v340H0z"/><circle cx="774" cy="92" r="45" fill="#fff2ad"/><path fill="#fbfdff" d="M0 228 Q68 172 150 209 Q207 143 281 180 Q324 119 374 181 Q413 120 460 174 Q505 156 546 207 Q617 128 673 187 Q714 144 742 192 Q785 165 836 225 Q899 129 960 211 V340 H0Z"/><path fill="#b8dbed" d="M0 297Q145 239 325 285T657 270T960 254V340H0Z"/><path d="m731 120 19 10-22 10 6-9z" fill="#657d9a"/></>:theme==='sea'?<><path fill="#faefcd" d="M0 0h960v340H0z"/><circle cx="756" cy="102" r="54" fill="#f3c78c"/><path fill="#a6d9db" d="M0 144Q160 123 320 145T640 145T960 134V340H0Z"/><path fill="#63afb5" d="M0 215q130 31 278-10t295 10t387-23v148H0z"/><path fill="#357f8b" d="M0 287q134-36 282 3t330-16t348 10v56H0z"/><path d="M40 253q83 12 166-4m446 55q85-15 169-1m-135-116q62 7 114-5" fill="none" stroke="#eafff6" strokeWidth="4" strokeLinecap="round"/><path d="m798 184 63-3-15 15h-39zm28-8 1-45 23 45z" fill="#fffbeb"/></>:<><path fill="#f6e8bd" d="M0 0h960v340H0z"/><circle cx="709" cy="89" r="41" fill="#f8ca84"/><path fill="#bac698" d="M0 215Q132 147 258 191T536 153T785 131T960 171V340H0Z"/><path fill="#8da478" d="M0 272Q190 186 351 230T620 229Q805 125 960 218V340H0Z"/><path fill="#637f58" d="M0 301Q151 247 317 298Q535 334 687 269T960 300V340H0Z"/><path fill="none" stroke="#ddc69e" strokeWidth="7" d="M960 244Q762 224 817 278Q853 315 584 340"/><path fill="#fff2d2" d="M815 189h44v31h-44z"/><path fill="#b67555" d="m806 192 31-25 30 25z"/></>}<image href={`/media/themes/${theme}.webp`} width="960" height="340" preserveAspectRatio="xMidYMid slice"/></svg>;
+}
+
+/** 导航与入口复用统一线性图标，主题继续控制颜色和容器形状。 */
+export function ThemeIcon({theme,glyph}:{theme:Theme;glyph:string}){
+ const paths:Record<string,string>={'⌂':'M3 11 12 3l9 8v10h-6v-7H9v7H3z','✎':'m15 4 5 5M3 21l5-1L21 7l-4-4L4 16z','▧':'M3 3h18v18H3zM3 17l6-6 5 5 3-3 4 4M16 7h.01','▷':'m6 3 15 9-15 9z','≡':'M4 6c0-4 16-4 16 0s-16 4-16 0m0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0','⚙':'m9 3-1 3-3 1-2 4 2 3v4l4 2 3-1 3 1 4-2v-4l2-3-2-4-3-1-1-3zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0'};
+ return <span className="nav-icon" data-theme={theme} aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={paths[glyph]??paths['⌂']}/></svg></span>;
+}

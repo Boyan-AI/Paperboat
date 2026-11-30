@@ -1,0 +1,72 @@
+{
+  "name": "paperboat",
+  "productName": "Paperboat",
+  "version": "0.5.13",
+  "description": "纸舟 · 本地优先的个人创作工作台",
+  "author": "BY",
+  "private": true,
+  "main": "dist/main.cjs",
+  "engines": {
+    "node": ">=24.12 <27"
+  },
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "tsc --noEmit && vite build && esbuild src/main/index.ts src/preload/index.ts --bundle --platform=node --external:electron --outdir=dist --outbase=src --entry-names=[dir] --out-extension:.js=.cjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "npm run build && node tests/desktop.cjs",
+    "grsai:probe": "tsx scripts/grsai-probe.ts",
+    "package": "npm run build && electron-builder --dir --publish never",
+    "make": "npm run build && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "studio.paperboat.desktop",
+    "artifactName": "Zhizhou-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "out"
+    },
+    "mac": {
+      "target": "dmg",
+      "minimumSystemVersion": "14.0",
+      "category": "public.app-category.productivity",
+      "identity": null
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "artifactName": "Zhizhou-Setup-${version}-win-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@tiptap/markdown": "3.35.0",
+    "@tiptap/pm": "3.35.0",
+    "@tiptap/react": "3.35.0",
+    "@tiptap/starter-kit": "3.35.0",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.27.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "zod": "4.6.7"
+  }
+}

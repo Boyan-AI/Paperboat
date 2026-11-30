@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {fullCrop,moveCrop,resizeCrop,fitCrop,rotateCrop,cropPixels,type CropHandle} from '../src/shared/crop';
+test('非中心裁剪平移到边界但不改变尺寸，像素边界对应原图位置',()=>{const r=moveCrop({x:.1,y:.2,width:.4,height:.5},3,-2);assert.deepEqual(r,{x:.6,y:0,width:.4,height:.5});assert.deepEqual(cropPixels(r,1000,600),{x:600,y:0,width:400,height:300});});
+test('自由裁剪四边与四角不能翻转或超出图像',()=>{for(const handle of ['n','s','e','w','ne','nw','se','sw'] as CropHandle[]){for(const [dx,dy] of [[2,-3],[-4,2],[.1,.15]]){const r=resizeCrop({x:.2,y:.2,width:.6,height:.6},handle,dx,dy);assert.ok(r.x>=0&&r.y>=0&&r.width>0&&r.height>0&&r.x+r.width<=1.000001&&r.y+r.height<=1.000001);}}});
+test('锁定比例拉伸所有手柄仍保留比例及边界',()=>{for(const ratio of [.4,1,2,4]){const initial=fitCrop({x:.1,y:.1,width:.8,height:.8},ratio);for(const handle of ['n','s','e','w','ne','nw','se','sw'] as CropHandle[])for(const [dx,dy] of [[2,-3],[-4,2],[.1,.15]]){const r=resizeCrop(initial,handle,dx,dy,ratio);assert.ok(Math.abs(r.width/r.height-ratio)<1e-9);assert.ok(r.x>=-1e-9&&r.y>=-1e-9&&r.width>0&&r.height>0&&r.x+r.width<=1.000001&&r.y+r.height<=1.000001);}}});
+test('旋转选区四次恢复，横图方形比例与像素换算保持一致',()=>{const r={x:.15,y:.2,width:.5,height:.6};let rotated=r;for(let i=0;i<4;i++)rotated=rotateCrop(rotated);for(const key of ['x','y','width','height'] as const)assert.ok(Math.abs(r[key]-rotated[key])<1e-9);assert.deepEqual(cropPixels(fitCrop(fullCrop,600/1000),1000,600),{x:200,y:0,width:600,height:600});});

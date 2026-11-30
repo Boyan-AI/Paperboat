@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "revision": "fixture-v1",
+  "environment": "fixture",
+  "publishedAt": "2026-11-22T00:00:00Z",
+  "expiresAt": "2099-12-31T00:00:00Z",
+  "models": [
+    {
+      "modelId": "fixture-image",
+      "label": "演示图像模型",
+      "kind": "image",
+      "adapter": "fixture.image.v1",
+      "ready": true,
+      "notes": "仅用于离线测试，不是实际供应商型号。",
+      "capabilities": {
+        "modes": ["text_to_image", "image_to_image", "inpaint"],
+        "resolutions": ["1K", "2K"],
+        "aspects": ["1:1", "16:9", "9:16"],
+        "maxReferences": 2
+      },
+      "pricing": {
+        "unit": "credits",
+        "basis": "per_output",
+        "ratesByResolution": { "1K": 600, "2K": 1200 },
+        "validUntil": "2099-12-31T00:00:00Z"
+      }
+    },
+    {
+      "modelId": "fixture-video",
+      "label": "演示短片模型",
+      "kind": "video",
+      "adapter": "fixture.video.v1",
+      "ready": true,
+      "notes": "例值可用于验证按时长、分辨率与参考视频计算费用。",
+      "capabilities": {
+        "modes": ["text_to_video", "image_to_video", "first_last_frames", "video_reference"],
+        "resolutions": ["480p", "1080p"],
+        "aspects": ["16:9", "9:16"],
+        "maxReferences": 2,
+        "minSeconds": 5,
+        "maxSeconds": 15,
+        "maxSecondsByResolution": { "1080p": 10 }
+      },
+      "pricing": {
+        "unit": "credits",
+        "basis": "per_second",
+        "ratesByResolution": { "480p": 1000, "1080p": 3000 },
+        "referenceVideoSecondsBilled": true,
+        "validUntil": "2099-12-31T00:00:00Z"
+      }
+    }
+  ]
+}

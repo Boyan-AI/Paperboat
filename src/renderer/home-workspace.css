@@ -1,0 +1,44 @@
+/* 首页限制插画范围，保持业务页现有主题与滚动行为。 */
+.shell.home-shell{background:var(--paper)}
+.home-shell main{padding-inline:30px}
+/* 横幅与创作卡片共用圆角，外层边框统一包住文字、插画和渐变。 */
+.home-workspace.stack{--home-card-radius:12px;gap:24px}
+.home-shell .hero{height:184px;min-height:184px;padding:28px 34px;align-items:center;border:1px solid var(--line);border-radius:var(--home-card-radius);overflow:hidden;background:var(--selection)}
+.home-shell .hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--paper),color-mix(in srgb,var(--paper) 92%,transparent) 24%,transparent 70%);pointer-events:none}
+/* 收窄插画以降低放大裁切，同时保留塔顶留白与底座。 */
+.home-shell .hero-art{inset:0 0 0 auto;width:48%;height:100%;object-fit:cover;object-position:right top;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.home-shell .hero-content{background:transparent;padding:0;min-width:0;max-width:65%;border-radius:0}
+.home-shell .hero-content small{color:var(--ink);font-size:14px}
+.home-shell .hero h2{font-size:34px;line-height:1.4;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-shell .hero .home-last-meta{font-size:13px;color:var(--muted);margin:0 0 16px}
+.home-shell .hero button{min-height:42px;padding-inline:20px}
+.home-shell .home-entry-section{gap:14px}
+.home-shell .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.home-shell .tool{min-width:0;min-height:100px;background:var(--card);border-color:var(--line);border-radius:var(--home-card-radius);padding:18px 24px}
+.home-shell .tool>div{min-width:0}
+.home-shell .tool strong{font-size:21px}
+.home-shell .tool small{font-size:14px;white-space:normal}
+.home-shell .tool>.nav-icon{background:none;transform:none;width:34px;height:34px}
+.home-shell .tool .nav-icon svg{width:30px;height:30px;transform:none}
+.home-shell .home-bottom{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:22px}
+.home-shell .home-bottom>.panel{padding:20px 24px;gap:14px;border-radius:12px}
+.home-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home-panel-heading button{border-color:transparent;background:transparent;color:var(--green);padding:4px 0;font-size:14px}
+.home-panel-heading h2,.home-recent h2{font-size:23px}
+.home-work-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid transparent;border-top-color:var(--line);border-radius:8px;background:transparent;padding:14px 12px}
+.home-work-row strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.home-work-row span,.home-work-row time{font-size:12px;color:var(--muted)}
+.home-work-row time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-shell .home-service-row{min-height:60px;padding:12px 0}
+.home-shell .home-service-row dt,.home-shell .home-service-row strong{font-size:17px}
+.home-connected{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.home-empty{padding-block:18px}
+/* 整卡与作品行提供同等的鼠标、键盘反馈，不影响布局尺寸。 */
+.home-shell .tool:hover{background:var(--selection);border-color:var(--green)}
+/* 作品行仅用浅青底提示悬停，键盘保留清晰的圆角焦点。 */
+.home-shell .home-work-row:hover{background:color-mix(in srgb,var(--selection) 55%,var(--card));border-color:transparent;border-top-color:var(--line)}
+.home-shell button:focus-visible,.home-entry-section h2:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+/* 图像三种工作入口共享同一组按钮；详细模式仍使用已有参数与生成流程。 */
+.image-mode-entries{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:1100px){.home-shell .home-bottom{grid-template-columns:minmax(0,1fr)}.home-shell .tool{padding:16px}.home-shell .hero-content{max-width:75%}}
+@media(max-width:840px){.home-shell main{padding-inline:20px}.home-shell .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-shell .hero{padding:24px;height:180px;min-height:180px}.home-shell .hero h2{font-size:27px}.home-workspace.stack{gap:20px}.home-work-row{grid-template-columns:minmax(0,1fr) auto auto;gap:10px}.home-work-row time{grid-column:auto}.home-shell .home-bottom>.panel{padding:18px}}

@@ -1,0 +1,57 @@
+/* 所有本机下拉保留原生交互，箭头与右侧边框间距一致。 */
+select:not([multiple]):not([size]){appearance:none;padding-inline-end:34px;background-image:url('/media/select-chevron.svg');background-repeat:no-repeat;background-size:14px;background-position:right 12px center}
+@media(forced-colors:active){select:not([multiple]):not([size]){appearance:auto;background-image:none}}
+.grsai-actions{align-items:center}
+
+/* 设置正文保持安静底色，复用全局主题及原始预览插画。 */
+.shell.settings-shell{background-image:linear-gradient(110deg,var(--paper) 4%,color-mix(in srgb,var(--paper) 97%,transparent) 54%,color-mix(in srgb,var(--paper) 94%,transparent)),var(--theme-art);background-size:cover;background-position:center}
+.settings-shell main{margin:0;padding:0 40px 40px;max-width:1040px}
+.settings-shell header{min-height:88px}
+.settings-workspace{display:grid;gap:36px;max-width:960px}
+.settings-section{display:grid;gap:16px;min-width:0}
+/* 默认模型独占紧凑卡片，桌面统一控件宽度，窄窗自然纵排。 */
+.default-models{gap:8px}
+.default-model-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 24px;min-width:0}
+.default-model-group{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:12px;padding:4px 0}
+.default-model-group+.default-model-group{border-top:1px solid var(--line)}
+.default-model-group h3{font-size:15px;line-height:36px;font-weight:600}
+.default-model-fields{display:grid;gap:4px;min-width:0}
+.default-model-row{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:12px;min-width:0}
+.default-model-control{display:grid;justify-items:end;gap:4px;min-width:0}
+.default-model-card select{width:300px;max-width:100%;min-width:0;height:36px;padding-block:4px;text-overflow:ellipsis}
+.default-model-message{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;overflow-wrap:anywhere}
+.default-model-message button{padding-block:2px}
+.default-model-feedback{display:block;font-size:12px;color:var(--green)}
+.default-model-feedback:empty{display:none}
+@media(max-width:840px){.default-model-card{padding:8px 18px}.default-model-group{grid-template-columns:minmax(0,1fr);gap:0}.default-model-group h3{line-height:30px}.default-model-row{grid-template-columns:minmax(0,1fr);gap:4px}.default-model-control{justify-items:stretch}.default-model-card select{width:100%}.default-model-fields{gap:8px}}
+.service-card{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.service-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;padding:20px 24px}
+.service-row+.service-row{border-top:1px solid var(--line)}
+.service-summary h3{font:700 25px/1.3 var(--serif);color:var(--ink);margin-bottom:4px}
+.service-status{display:flex;align-items:center;gap:8px;font-size:15px}
+.status-dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.status-dot[data-connected=true]{background:#38852e}
+.service-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.service-actions button{white-space:nowrap;padding:6px 14px;border-color:var(--green)}
+.service-actions .text-link,.text-link,.service-actions .danger-link{background:transparent;border-color:transparent;padding-inline:8px}
+.text-link{color:var(--green)}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.service-actions .danger-link{color:#a93737}
+.credential-form{flex-basis:100%;display:grid;gap:12px;max-width:100%}
+.credential-form>label{max-width:460px}
+.credential-form input{width:100%}
+.credential-form input[type=checkbox]{width:auto}
+.service-notice{flex-basis:100%}
+.settings-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.settings-theme{border:0;background:transparent;padding:0;display:grid;gap:10px;text-align:center;min-width:0}
+.shell .settings-theme[aria-pressed=true]{background:transparent}
+.theme-preview{display:block;position:relative;aspect-ratio:2.3;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.theme-preview .hero-art{z-index:0}
+.settings-theme[aria-pressed=true] .theme-preview{border:3px solid var(--green)}
+.theme-check{position:absolute;right:8px;top:8px;background:var(--green);color:white;width:30px;height:30px;border-radius:50%;border:2px solid white;display:grid;place-items:center}
+.theme-check svg{width:23px;height:23px}
+.settings-theme strong{font-weight:600;font-size:18px}
+.settings-theme:focus-visible{outline:2px dashed var(--ink);outline-offset:5px}
+#service-connections:focus-visible{outline:2px dashed var(--green);outline-offset:4px}
+@media(max-width:1100px){.service-actions{flex-basis:100%}.service-row{gap:12px}.settings-shell main{padding-inline:28px}}
+@media(max-width:840px){.settings-shell main{padding-inline:24px}.settings-themes{grid-template-columns:repeat(2,minmax(0,1fr))}.service-row{padding:18px}.settings-workspace{gap:28px}}

@@ -1,0 +1,9 @@
+/* 首页服务以两行列表呈现，错误同时用文字和红色表达，金额保留完整精度。 */
+.home-service-list{margin:0;min-width:0}
+.home-service-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;min-height:64px;padding:14px 0}
+.home-service-row+.home-service-row{border-top:1px solid var(--line)}
+.home-service-row dt{font-size:18px;font-weight:650;color:var(--ink)}
+.home-service-row dd{margin:0;min-width:0;max-width:100%;margin-left:auto;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.home-service-row strong{font-size:18px;font-weight:600}
+.home-service-error{color:#a63232}
+.home-service-row[data-disconnected] dt{color:#a63232}
