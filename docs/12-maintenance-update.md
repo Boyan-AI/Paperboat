@@ -65,12 +65,12 @@
 
 ## 分发限制与待确认
 
-- 公开源码仓库已创建：[Boyan-AI/Paperboat](https://github.com/Boyan-AI/Paperboat)。源码推送单独记录于任务进度；无原始Git历史可清理，初始提交为现有源码快照。
+- 公开源码仓库已创建并推送：[Boyan-AI/Paperboat](https://github.com/Boyan-AI/Paperboat)。初始中文提交为 `8fd0008`，远端main哈希已核对；无原始Git历史可清理，初始提交包含现有源码快照。114个暂存文件敏感模式检查未命中，构建、探针及内部计划未上传。
 - 当前DMG SHA-256：`f8239eedf91fb26b60ebf476bb53e220455b1572a18d789b09bfec98791e54bd`，大小122075135字节；更新清单为 `out/update-20261201/paperboat-update.json`。
 - 当前包仅临时签名、无TeamIdentifier；spctl失败，stapler显示无公证票据。未完成Developer ID签名、公证或其他Mac的Gatekeeper验收。
 - 本机github.com首页曾直连200；Release资产直连两次TLS失败，没有取得CDN数据。不能宣称国内免VPN下载通过，也尚未进行公开Release后的线上端到端升级。
 - 已查阅[GitCode发行版](https://docs.gitcode.com/docs/help/home/org_project/project_manage/release_management/release_overview/)及[附件下载接口](https://docs.gitcode.com/docs/apis/get-api-v-5-repos-owner-repo-releases-attach-files-file-name-download/)。可作为备用源候选，但当前没有已验证的公开镜像仓库与稳定匿名资产下载地址；未在客户端加入未经验证的源或任何Token。没有引入付费服务。
-- 删除已获用户确认，但宿主危险命令钩子拦截，12目录仍保留；不绕过拦截，也不声称已释放空间。
+- 删除已获用户确认，但宿主危险命令钩子拦截，12目录仍保留；不绕过拦截，也不声称已释放空间。此次构建和真实升级验收新增约3.4GB产物，保留在out/update-20261201，不擅自扩大删除范围。
 - 对外Release尚未授权；安装包、清单、哈希、发行说明及验证结果已准备。发布前应审阅上述签名与网络限制。
 
 ## 官方依据
