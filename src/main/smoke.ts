@@ -112,7 +112,8 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
  const output=await run<{body:string;copy:string;image:boolean;video:number;usage:number}>(`(async()=>{
    const invoke=async(k,a)=>{const r=await window.zhizhou.invoke(k,a);if(!r.ok)throw Error(k+': '+r.error.message);return r.data;};
    const wait=async(f)=>{for(let i=0;i<140;i++){const v=await f();if(v)return v;await new Promise(r=>setTimeout(r,50));}throw Error('等待桌面 UI 状态超时: '+document.querySelector('main')?.innerText.slice(0,700));};
-   const button=t=>[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t||(t==='查看报价'&&b.textContent.trim()==='生成图片')||(t==='生成描述建议'&&b.textContent.trim()==='润色描述')||(t==='填入描述词'&&b.textContent.trim()==='使用建议')||(t==='生成'&&b.textContent.trim()==='生成初稿')||b.getAttribute('aria-label')===t);
+   // 弹窗打开时只操作最上层弹窗，避免同名按钮误点到被遮挡的记录列表。
+   const button=t=>[...([...document.querySelectorAll('dialog[open]')].at(-1)??document).querySelectorAll('button')].filter(b=>b.checkVisibility()).find(b=>b.textContent.trim()===t||(t==='查看报价'&&['生成图片','生成短片'].includes(b.textContent.trim()))||(t==='生成描述建议'&&b.textContent.trim()==='润色描述')||(t==='填入描述词'&&b.textContent.trim()==='使用建议')||(t==='生成'&&b.textContent.trim()==='生成初稿')||b.getAttribute('aria-label')===t);
    const set=(el,v)=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));};
    await invoke('settings.set',{defaultModels:{text:'',imageGenerate:'fixture-image',imageEdit:'fixture-image',video:'fixture-video'}});
    const welcome=await wait(()=>document.querySelector('dialog[open][aria-label="欢迎使用纸舟"]'));
@@ -201,8 +202,9 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
    const image=await wait(async()=>{const img=document.querySelector('.record-thumbnail img,.asset img');return img?.complete&&img.naturalWidth>0;});
    document.querySelector('.record-thumbnail,.asset').click();
    await wait(()=>document.querySelector('dialog .result-preview'));
-   button('作为参考图').click();
-   await wait(()=>document.querySelector('[role="tab"][aria-selected="true"]')?.textContent==='图生图'&&document.querySelector('.mini'));
+   // 预览现有四操作统一使用“用作参考图”，仍验证回到图生图并保留草稿。
+   button('用作参考图').click();
+   await wait(()=>!document.querySelector('dialog[open]')&&document.querySelector('[role="tab"][aria-selected="true"]')?.textContent==='图生图'&&document.querySelector('.mini'));
    set(document.querySelector('.studio textarea'),'把海边改成黄昏');
    await wait(async()=> (await invoke('drafts.get',{kind:'image'})).params.prompt==='把海边改成黄昏');
    button('文生图').click();
@@ -211,7 +213,7 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
    await wait(()=>document.querySelector('.studio textarea')?.value==='把海边改成黄昏');
    const preserved=(await invoke('drafts.get',{kind:'image'})).params;
    await invoke('settings.set',{defaultModels:{text:'',imageGenerate:'fixture-image',imageEdit:'retired-model',video:'fixture-video'}});
-   document.querySelector('.media-default-model button').click();await wait(()=>document.querySelector('h1')?.textContent==='设置');
+   document.querySelectorAll('nav button')[5].click();await wait(()=>document.querySelector('h1')?.textContent==='设置');
    await wait(()=>document.querySelector('#default-imageEdit')?.disabled);
    document.querySelectorAll('nav button')[2].click();
    await wait(()=>document.querySelector('.mini')&&document.querySelector('main')?.textContent.includes('已下线'));
@@ -229,9 +231,9 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
    (await wait(()=>button('确认提交'))).click();
    await wait(async()=> (await invoke('jobs.list',{kind:'image'})).some(j=>j.state==='ready'&&j.quote.params.mode==='image_to_image'));
    document.querySelector('.record-thumbnail,.asset').click();
-   await wait(()=>button('进入P图'));
-   button('进入P图').click();
-   if(!button('基础调整').getAttribute('aria-pressed'))throw Error('P图未默认基础调整');button('局部修图 · 仅预览选区').click();
+   await wait(()=>button('去 P 图'));
+   button('去 P 图').click();
+   if((await wait(()=>button('基础调整'))).getAttribute('aria-pressed')!=='true')throw Error('P图未默认基础调整');button('局部修图').click();
    const marker=await wait(()=>{const c=document.querySelector('canvas[aria-label="自由圈选画布"]');return c&&c.width>300?c:null;});
    await wait(()=>document.querySelector('.image-pixel-stage img')?.naturalWidth);
    const rect=marker.getBoundingClientRect();
@@ -263,7 +265,7 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
    document.querySelectorAll('nav button')[2].click();
    await wait(()=>document.querySelector('h1')?.textContent==='图像');
    (await wait(()=>document.querySelector('.record-thumbnail,.asset'))).click();
-   (await wait(()=>button('作为短片参考'))).click();
+   (await wait(()=>button('用作短片参考'))).click();
    await wait(()=>document.querySelector('h1')?.textContent==='短片'&&document.querySelector('.mini'));
    set(document.querySelector('.studio textarea'),'参考图片运动');
    await wait(async()=> (await invoke('drafts.get',{kind:'video'})).params.prompt==='参考图片运动');
@@ -324,7 +326,8 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
    await wait(async()=> (await invoke('jobs.list',{kind:'video'})).some(j=>j.state==='ready'&&j.quote.params.mode==='image_to_video'));
    document.querySelectorAll('nav button')[2].click();
    await wait(()=>document.querySelector('h1')?.textContent==='图像');
-   (await wait(()=>button('＋ 新草稿'))).click();
+   // 新草稿旧入口已隐藏，真实服务回放通过当前文生图页签填写独立描述。
+   (await wait(()=>button('文生图'))).click();
    set(await wait(()=>document.querySelector('.studio textarea')),'山间小站');
    const service=await wait(()=>document.querySelector('select:has(option[value="real"])'));
    await invoke('settings.set',{defaultModels:{text:'',imageGenerate:'nano-banana-2',imageEdit:'nano-banana-2',video:'wan-3.0'}});
@@ -341,6 +344,7 @@ export async function smokeDesktop(win:BrowserWindow,nativeClipboard:boolean){
    await wait(()=>document.querySelector('h1')?.textContent==='写作');
    await invoke('settings.set',{defaultModels:{text:'grsai:gemini-3.1-pro',imageGenerate:'nano-banana-2',imageEdit:'nano-banana-2',video:'wan-3.0'}});
    document.querySelectorAll('nav button')[5].click();await wait(()=>document.querySelector('h1')?.textContent==='设置');document.querySelectorAll('nav button')[1].click();
+   await wait(()=>document.querySelector('.writing-title'));
    if(button('展开起稿'))button('展开起稿').click();
    const generate=await wait(()=>{const b=button('生成初稿');return b&&!b.disabled?b:null;});generate.click();
    const confirmation=await wait(()=>document.querySelector('dialog[open][aria-label="确认生成"]'));
