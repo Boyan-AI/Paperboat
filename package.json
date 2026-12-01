@@ -10,6 +10,7 @@
     "node": ">=24.12 <27"
   },
   "scripts": {
+    "release:check": "node scripts/check-macos-release.cjs",
     "dev": "npm run build && electron .",
     "build": "tsc --noEmit && vite build && esbuild src/main/index.ts src/preload/index.ts --bundle --platform=node --external:electron --outdir=dist --outbase=src --entry-names=[dir] --out-extension:.js=.cjs",
     "test": "tsx --test tests/*.test.ts",

@@ -1,6 +1,6 @@
-# 纸舟 0.5.13 发行说明草案
+# 纸舟 0.5.13 发行说明
 
-本机验收版本，待维护者确认后发布。适用于 macOS 14及以上、Apple Silicon arm64。
+已发布：[v0.5.13](https://github.com/Boyan-AI/Paperboat/releases/tag/v0.5.13)。适用于 macOS 14及以上、Apple Silicon arm64，当前发行包未做Developer ID签名或Apple公证。
 
 - 设置页新增检查更新、确认下载并重启，运行期间每24小时自动检查正式发行版。
 - 区分尚无发行、最新版、新版、不支持本机及网络失败；呈现下载、校验和重启阶段。
@@ -11,6 +11,6 @@
 
 SHA-256：`f8239eedf91fb26b60ebf476bb53e220455b1572a18d789b09bfec98791e54bd`
 
-验证：52项单测、类型检查、生产构建、更新页真实Electron宽窄检查、真实完整DMG隔离升级与失败恢复、桌面安装启动和用户实体哈希核验通过。发行元数据及下载传输使用离线回放；完整旧烟测仍有既有控件点击失败，不宣称全应用回归通过。
+验证：52项单测、类型检查、生产构建、更新页真实Electron宽窄检查、完整DMG隔离升级与失败恢复、桌面安装启动和用户实体哈希核验通过。公开发布后另完成匿名公网下载与校验，以及回补真实修复后的0.5.12验收基线从界面触发的连续公网升级；原始基线首次失败和成功边界见[连续升级验收](14-continuous-update-acceptance.md)。完整旧烟测仍有既有控件点击失败，不宣称全应用回归通过。
 
-限制：当前未Developer ID发行签名或Apple公证，Gatekeeper检查未通过；GitHub Release资产本机直连失败，尚未完成国内免VPN下载和公开源线上升级。Windows/Linux不在本次实现范围。详细证据见[维护记录](12-maintenance-update.md)。
+限制：当前未Developer ID发行签名或Apple公证，Gatekeeper检查未通过。公开源升级在本机通过，但存在网络波动，不代表国内所有网络均可用。Windows/Linux不在本次实现范围。详细证据见[维护记录](12-maintenance-update.md)。
